@@ -280,4 +280,4 @@ progress_sample_logger: !new:speechbrain.utils.train_logger.ProgressSampleLogger
 #   loadables:
 #     model: !ref <model>
 #   paths:
-#     model: !ref <tacotron2_model_path>/model.ckpt
+#     model: !ref <tacotron2_model_path>/asr.ckpt

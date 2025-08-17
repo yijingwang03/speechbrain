@@ -616,7 +616,7 @@ pretrainer: !new:speechbrain.utils.parameter_transfer.Pretrainer
         model: !ref <model>
         ctc_lin: !ref <ctc_lin>
     paths:
-        model: !ref <pretrained_path>/model.ckpt
+        model: !ref <pretrained_path>/asr.ckpt
         ctc_lin: !ref <pretrained_path>/ctc_lin.ckpt
 
 train_steps:

@@ -46,7 +46,7 @@ if __name__ == "__main__":
     # in the same directory to be loaded by the inference class.
     source_dir = os.path.abspath(args.save_directory)
     target_dir = os.path.dirname(source_dir)
-    link_file("model.ckpt", source_dir, target_dir)
+    link_file("asr.ckpt", source_dir, target_dir)
     link_file("normalizer.ckpt", source_dir, target_dir)
 
     transcriber = EncoderDecoderASR.from_hparams(

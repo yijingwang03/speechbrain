@@ -29,11 +29,11 @@ __version__ = version
 
 
 deprecations = {
-    "speechbrain.k2_integration": "speechbrain.integrations.k2_fsa",
-    "speechbrain.wordemb": "speechbrain.integrations.huggingface.wordemb",
-    "speechbrain.lobes.models.huggingface_transformers": "speechbrain.integrations.huggingface",
-    "speechbrain.lobes.models.spacy": "speechbrain.integrations.nlp",
-    "speechbrain.lobes.models.flair": "speechbrain.integrations.nlp",
+    #"speechbrain.k2_integration": "speechbrain.integrations.k2_fsa",
+    #"speechbrain.wordemb": "speechbrain.integrations.huggingface.wordemb",
+   # "speechbrain.lobes.models.huggingface_transformers": "speechbrain.integrations.huggingface",
+    #"speechbrain.lobes.models.spacy": "speechbrain.integrations.nlp",
+    #"speechbrain.lobes.models.flair": "speechbrain.integrations.nlp",
 }
 
 
@@ -56,4 +56,20 @@ def make_deprecated_redirections():
 
 make_deprecated_redirections()
 
-lazy_export_all(__file__, __name__, export_subpackages=True)
+LAZY_EXPORT_WHITELIST = [
+    "alignment",
+    "augment",
+    "dataio",
+    "decoders",
+    "lobes",
+    "nnet",
+    "processing",
+    "tokenizers",
+    "utils",
+]
+
+lazy_export_all(
+    __file__,
+    __name__,
+    export_subpackages=LAZY_EXPORT_WHITELIST # 使用我们的白名单
+)

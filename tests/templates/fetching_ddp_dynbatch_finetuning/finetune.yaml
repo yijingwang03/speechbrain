@@ -228,7 +228,7 @@ checkpointer: !new:speechbrain.utils.checkpoints.Checkpointer
 # Pretraining diversified
 pretrained_path_ASR: !new:speechbrain.utils.fetching.FetchSource
     - !name:speechbrain.utils.fetching.FetchFrom.LOCAL
-    - speechbrain/asr-crdnn-rnnlm-librispeech/model.ckpt
+    - speechbrain/asr-crdnn-rnnlm-librispeech/asr.ckpt
 pretrained_path_LM: !new:speechbrain.utils.fetching.FetchSource
     - !name:speechbrain.utils.fetching.FetchFrom.HUGGING_FACE
     - speechbrain/asr-crdnn-rnnlm-librispeech/lm.ckpt
@@ -241,7 +241,7 @@ pretrainer_ASR: !new:speechbrain.utils.parameter_transfer.Pretrainer
     loadables:
         model: !ref <model>
     paths:
-        # model: !ref <pretrained_path_ASR>/model.ckpt
+        # model: !ref <pretrained_path_ASR>/asr.ckpt
         model: !ref <pretrained_path_ASR>
 
 pretrainer_LM: !new:speechbrain.utils.parameter_transfer.Pretrainer

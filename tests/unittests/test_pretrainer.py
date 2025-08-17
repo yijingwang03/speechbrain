@@ -2,11 +2,11 @@ def test_pretrainer(tmpdir, device):
     import torch
     from torch.nn import Linear
 
-    # save a model in tmpdir/original/model.ckpt
+    # save a model in tmpdir/original/asr.ckpt
     first_model = Linear(32, 32).to(device)
     pretrained_dir = tmpdir / "original"
     pretrained_dir.mkdir()
-    with open(pretrained_dir / "model.ckpt", "wb") as fo:
+    with open(pretrained_dir / "asr.ckpt", "wb") as fo:
         torch.save(first_model.state_dict(), fo)
 
     # Make a new model and Pretrainer
